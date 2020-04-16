@@ -1,5 +1,3 @@
-# Configuring Jira for oAuth with jiracli
-
 There are [a few options](https://github.com/mafrosis/jiracli#authentication-to-jira) for authenticating with Jira, this guide is about configuring Jira itself with an [Application Link](https://confluence.atlassian.com/adminjiraserver/using-applinks-to-link-to-other-applications-938846918.html), with the appropriate settings for `jiracli` to authenticate.
 
 Jira uses oAuth1 only, so requires a shared secret in the form of a private key. This is less than ideal, but it's all we've got.
