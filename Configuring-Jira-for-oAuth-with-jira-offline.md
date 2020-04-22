@@ -1,4 +1,4 @@
-There are [a few options](https://github.com/mafrosis/jiracli#authentication-to-jira) for authenticating with Jira, this guide is about configuring Jira itself with an [Application Link](https://confluence.atlassian.com/adminjiraserver/using-applinks-to-link-to-other-applications-938846918.html), with the appropriate settings for `jiracli` to authenticate.
+There are [a few options](https://github.com/mafrosis/jira-offline#authentication-to-jira) for authenticating with Jira, this guide is about configuring Jira itself with an [Application Link](https://confluence.atlassian.com/adminjiraserver/using-applinks-to-link-to-other-applications-938846918.html), with the appropriate settings for `jira-offline` to authenticate.
 
 Jira uses oAuth1 only, so requires a shared secret in the form of a private key. This is less than ideal, but it's all we've got.
 
@@ -9,11 +9,11 @@ Jira uses oAuth1 only, so requires a shared secret in the form of a private key.
 
 1. Run the following to create a private key:
 
-`openssl genrsa -out jiracli.pem 1024`
+`openssl genrsa -out jira-offline.pem 1024`
 
 2. Run the following to create a self-signed certificate, entering sensible words when prompted:
 
-`openssl req -newkey rsa:1024 -x509 -key jiracli.pem -out jiracli.cer -days 1000`
+`openssl req -newkey rsa:1024 -x509 -key jira-offline.pem -out jira-offline.cer -days 1000`
 
 
 ## Create the Application Link
@@ -22,11 +22,11 @@ Head to the correct admin section for `Admin menu > Applications > Application L
 
 1. Enter the following URL and hit "Create new Link".
 
-`http://github.com/mafrosis/jiracli`
+`http://github.com/mafrosis/jira-offline`
 
 2. Override the warning dialog by checking the `Use this URL` box, and hitting "Continue".
 
-3. Enter `jiracli` as the "Application Name", "Application Type" should be "Generic Application". Hit "Continue".
+3. Enter `jira-offline` as the "Application Name", "Application Type" should be "Generic Application". Hit "Continue".
 
 4. Your Application Link should be created.
 
@@ -37,8 +37,8 @@ Head to the correct admin section for `Admin menu > Applications > Application L
 
 2. Select "Incoming Authentication".
 
-3. Enter `jiracli` as both "Consumer Key" and "Consumer Name".
+3. Enter `jira-offline` as both "Consumer Key" and "Consumer Name".
 
-4. Copy/paste the contents of `jiracli.cer` into the "Public Key" field.
+4. Copy/paste the contents of `jira-offline.cer` into the "Public Key" field.
 
 5. Hit Save.
